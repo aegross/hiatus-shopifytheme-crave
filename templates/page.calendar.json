@@ -50,6 +50,7 @@
         },
         "row_3KprYp": {
           "type": "row",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/IMG_2886.jpg",
             "caption": "In-House Event",
@@ -73,6 +74,7 @@
         },
         "row_hUqUYV": {
           "type": "row",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/IMG_4033.jpg",
             "caption": "Off-Site Event",
