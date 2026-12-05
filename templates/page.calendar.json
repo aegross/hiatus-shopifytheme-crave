@@ -36,6 +36,54 @@
     "multirow_X4jtxF": {
       "type": "multirow",
       "blocks": {
+        "row_3KprYp": {
+          "type": "row",
+          "name": "NO MIX",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2886.jpg",
+            "caption": "In-House Event",
+            "heading": "Mixology Workshop",
+            "text": "<p>Sign up for our newsletter below to be the first to hear about our next Mixology Workshop!</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_8NWUNT": {
+          "type": "row",
+          "name": "NO CHAR",
+          "settings": {
+            "image": "shopify://shop_images/IMG_4578.jpg",
+            "caption": "In-house Event",
+            "heading": "Charcuterie Workshops",
+            "text": "<p>Sign up for our newsletter below to be the first to hear about our next Charcuterie Workshop!</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_RW673i": {
+          "type": "row",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/IMG_2886.jpg",
+            "caption": "In-House Event",
+            "heading": "Winter Mixology Workshop",
+            "text": "<p>🗓️ December 3rd | 6:30 to 8:30pm</p><p>📍 <em>Hiatus Craft House</em></p><p>Join us for our Fall Mixology Workshop with Alex from <a href=\"https://www.fireflybartending.com/\" target=\"_blank\" title=\"https://www.fireflybartending.com/\">Firefly Bartending</a>! Craft cocktails, recipe cards, and bites included.</p><p>[SOLD OUT] Stay tuned for our next workshop!</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_XEaH9e": {
+          "type": "row",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/IMG_4578.jpg",
+            "caption": "In-house Event",
+            "heading": "Fall Charcuterie Workshop",
+            "text": "<p>🗓️ October 25th | 12:00 to 2:00pm</p><p>📍 <em>Hiatus Craft House</em></p><p>Join us for our Fall Charcuterie Workshop on Sunday, October 25th from 12-2pm!</p><p><strong>LOLLYGAGGERS:</strong> Email abby@hiatuscrafthouse.com for your special code to get $10 off General Admission!</p>",
+            "button_label": "Tickets",
+            "button_link": "https://www.eventbrite.com/e/charcuterie-workshop-tickets-1994483244073?"
+          }
+        },
         "row_PKdhJy": {
           "type": "row",
           "disabled": true,
@@ -44,18 +92,6 @@
             "caption": "IN-HOUSE EVENT",
             "heading": "Anniversary Party",
             "text": "<p>🗓️ November 15th, 1-5pm&nbsp;</p><p>📍<em>Hiatus Craft House</em></p><p>Join us to celebrate our Second Anniversary! Enjoy complimentary tastings, along with tacos at 1pm, while supplies last.&nbsp;</p><p>Members of our Lollygagger will be sent a special RSVP link to attend a members-only pre-party!&nbsp;</p><p>Questions? Reach out to <a href=\"mailto:abby@hiatuscrafthouse.com\" target=\"_blank\" title=\"mailto:abby@hiatuscrafthouse.com\">abby@hiatuscrafthouse.com</a></p>",
-            "button_label": "",
-            "button_link": ""
-          }
-        },
-        "row_3KprYp": {
-          "type": "row",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/IMG_2886.jpg",
-            "caption": "In-House Event",
-            "heading": "Winter Mixology Workshop",
-            "text": "<p>🗓️ December 3rd | 6:30 to 8:30pm</p><p>📍 <em>Hiatus Craft House</em></p><p>Join us for our Fall Mixology Workshop with Alex from <a href=\"https://www.fireflybartending.com/\" target=\"_blank\" title=\"https://www.fireflybartending.com/\">Firefly Bartending</a>! Craft cocktails, recipe cards, and bites included.</p><p>[SOLD OUT] Stay tuned for our next workshop!</p>",
             "button_label": "",
             "button_link": ""
           }
@@ -120,18 +156,6 @@
             "button_link": "https://tickets.sbnature.org/events/019c5e4e-b86c-3736-8ff3-8ec2afd79087"
           }
         },
-        "row_8NWUNT": {
-          "type": "row",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/IMG_4578.jpg",
-            "caption": "In-house Event",
-            "heading": "Fall Charcuterie Workshop",
-            "text": "<p>🗓️ October 25th | 12:00 to 2:00pm</p><p>📍 <em>Hiatus Craft House</em></p><p>Join us for our Fall Charcuterie Workshop on Sunday, October 25th from 12-2pm!</p><p><strong>LOLLYGAGGERS:</strong> Email abby@hiatuscrafthouse.com for your special code to get $10 off General Admission!</p>",
-            "button_label": "Tickets",
-            "button_link": "https://www.eventbrite.com/e/charcuterie-workshop-tickets-1994483244073?"
-          }
-        },
         "row_9WHKpj": {
           "type": "row",
           "disabled": true,
@@ -158,14 +182,16 @@
         }
       },
       "block_order": [
-        "row_PKdhJy",
         "row_3KprYp",
+        "row_8NWUNT",
+        "row_RW673i",
+        "row_XEaH9e",
+        "row_PKdhJy",
         "row_AwkHxK",
         "row_hUqUYV",
         "row_BVDEcj",
         "row_hA3gfy",
         "row_JphPPD",
-        "row_8NWUNT",
         "row_9WHKpj",
         "row_fFf4JB"
       ],
