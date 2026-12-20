@@ -1,6 +1,263 @@
+{% doc %}
+  @prompt
+    make a searchable recipes page, make each recipe link to a blog, make the categories editable, allow me to add more categories if needed, allow me to add multiple categories to each blog, and add unlimited recipes, make it searchable by blog tags, hide the blog author and date and description, make it four per row, and keep the original image ratio, make sure all blogs will show up
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .recipe-library-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin-inline: auto;
+    color: #0d0d0d;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__toolbar {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__search {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    color: #0d0d0d;
+    background: #f9f9e2;
+    border: 1px solid #14404b;
+    border-radius: 12px;
+    font: inherit;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__category {
+    padding: 9px 15px;
+    color: #14404b;
+    background: #f9f9e2;
+    border: 1px solid #14404b;
+    border-radius: 20px;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__category[aria-pressed="true"] {
+    color: #f9f9e2;
+    background: #14404b;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__category:focus-visible,
+  .recipe-library-{{ ai_gen_id }}__search:focus-visible,
+  .recipe-library-{{ ai_gen_id }}__link:focus-visible {
+    outline: 3px solid #a16f29;
+    outline-offset: 3px;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__card[hidden] {
+    display: none;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__image-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #f9f9e2;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__image-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__placeholder svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__title {
+    margin: 12px 0 0;
+    color: #14404b;
+    font-size: 1.15em;
+    line-height: 1.35;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__empty,
+  .recipe-library-{{ ai_gen_id }}__pagination {
+    margin-top: 24px;
+  }
+
+  .recipe-library-{{ ai_gen_id }}__pagination {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .recipe-library-{{ ai_gen_id }}__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 549px) {
+    .recipe-library-{{ ai_gen_id }}__grid {
+      gap: 22px 12px;
+    }
+  }
+{% endstyle %}
+
+<recipe-library-{{ ai_gen_id }} class="recipe-library-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.recipe_blog != blank %}
+    {% assign category_text = block.settings.categories | strip %}
+    {% assign category_list = category_text | split: ',' %}
+    <div class="recipe-library-{{ ai_gen_id }}__toolbar">
+      <label class="visually-hidden" for="recipe-search-{{ ai_gen_id }}">Search recipes</label>
+      <input id="recipe-search-{{ ai_gen_id }}" class="recipe-library-{{ ai_gen_id }}__search" type="search" placeholder="{{ block.settings.search_placeholder | escape }}" autocomplete="off">
+      {% if category_text != blank %}
+        <div class="recipe-library-{{ ai_gen_id }}__categories" aria-label="Recipe categories">
+          <button class="recipe-library-{{ ai_gen_id }}__category" type="button" data-category="all" aria-pressed="true">All recipes</button>
+          {% for category in category_list %}
+            {% assign category_label = category | strip %}
+            {% if category_label != blank %}
+              <button class="recipe-library-{{ ai_gen_id }}__category" type="button" data-category="{{ category_label | handleize }}" aria-pressed="false">{{ category_label | escape }}</button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% paginate block.settings.recipe_blog.articles by 50 %}
+      <div class="recipe-library-{{ ai_gen_id }}__grid" data-grid>
+        {% for article in block.settings.recipe_blog.articles %}
+          {% assign article_tags = article.tags | join: '|' | downcase %}
+          <article class="recipe-library-{{ ai_gen_id }}__card" data-card data-search="{{ article.title | downcase | escape }} {{ article_tags | escape }}" data-tags="{{ article_tags | escape }}">
+            <a class="recipe-library-{{ ai_gen_id }}__link" href="{{ article.url }}">
+              <div class="recipe-library-{{ ai_gen_id }}__image-wrap">
+                {% if article.image %}
+                  {{ article.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '320, 480, 700, 1000', sizes: '(min-width: 990px) 25vw, (min-width: 550px) 50vw, 50vw', alt: article.image.alt | default: article.title | escape }}
+                {% else %}
+                  <div class="recipe-library-{{ ai_gen_id }}__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+                {% endif %}
+              </div>
+              <h2 class="recipe-library-{{ ai_gen_id }}__title">{{ article.title | escape }}</h2>
+            </a>
+          </article>
+        {% else %}
+          <p class="recipe-library-{{ ai_gen_id }}__empty">No recipes found in this blog.</p>
+        {% endfor %}
+      </div>
+      <p class="recipe-library-{{ ai_gen_id }}__empty" data-empty hidden>No recipes match your search.</p>
+      {% if paginate.pages > 1 %}
+        <nav class="recipe-library-{{ ai_gen_id }}__pagination" aria-label="Recipe pages">
+          {% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}
+          <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {% if paginate.next %}<a href="{{ paginate.next.url }}">Next</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  {% else %}
+    <p class="recipe-library-{{ ai_gen_id }}__empty">Choose the blog containing your recipes in the block settings.</p>
+  {% endif %}
+</recipe-library-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    const elementName = 'recipe-library-{{ ai_gen_id }}';
+    if (customElements.get(elementName)) return;
+    class RecipeLibrary extends HTMLElement {
+      connectedCallback() {
+        this.searchInput = this.querySelector('.recipe-library-{{ ai_gen_id }}__search');
+        this.categoryButtons = this.querySelectorAll('[data-category]');
+        this.cards = this.querySelectorAll('[data-card]');
+        this.emptyMessage = this.querySelector('[data-empty]');
+        this.activeCategory = 'all';
+        this.categoryButtons.forEach((button) => {
+          button.addEventListener('click', () => {
+            this.activeCategory = button.dataset.category;
+            this.categoryButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+            this.filterCards();
+          });
+        });
+        if (this.searchInput) this.searchInput.addEventListener('input', () => this.filterCards());
+      }
+      filterCards() {
+        const query = this.searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        this.cards.forEach((card) => {
+          const matchesText = card.dataset.search.includes(query);
+          const matchesCategory = this.activeCategory === 'all' || card.dataset.tags.split('|').some((tag) => tag.trim().replace(/\s+/g, '-') === this.activeCategory);
+          const visible = matchesText && matchesCategory;
+          card.hidden = !visible;
+          if (visible) visibleCount += 1;
+        });
+        if (this.emptyMessage) this.emptyMessage.hidden = visibleCount > 0;
+      }
+    }
+    customElements.define(elementName, RecipeLibrary);
+  })();
+</script>
+
 {% schema %}
- {
-   "name": "AI_Block",
-   "tag": "shopify-ai-generated-block"
- }
+{
+  "name": "Searchable recipes",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "recipe_blog",
+      "label": "Recipe blog"
+    },
+    {
+      "type": "textarea",
+      "id": "categories",
+      "label": "Categories",
+      "default": "Breakfast, Lunch, Dinner, Dessert",
+      "info": "Comma-separated category labels. Give an article one or more matching blog tags; use the same spelling for each category."
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Search recipes by name or tag"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Searchable recipes"
+    }
+  ],
+  "tag": null
+}
 {% endschema %}
