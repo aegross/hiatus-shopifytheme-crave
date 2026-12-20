@@ -77,16 +77,16 @@
             "filter_bg_color": "#f9f9e2",
             "filter_text_color": "#0d0d0d",
             "filter_border_color": "#0d0d0d",
-            "filter_hover_bg_color": "#117D87",
+            "filter_hover_bg_color": "#117d87",
             "filter_hover_text_color": "#f9f9e2",
-            "filter_hover_border_color": "#117D87",
+            "filter_hover_border_color": "#117d87",
             "filter_active_bg_color": "#14404b",
             "filter_active_text_color": "#f9f9e2",
             "filter_active_border_color": "#14404b",
             "card_bg_color": "#f9f9e2",
-            "card_border_color": "#0D0D0D",
-            "card_title_color": "#0D0D0D",
-            "category_bg_color": "#A16F29",
+            "card_border_color": "#0d0d0d",
+            "card_title_color": "#0d0d0d",
+            "category_bg_color": "#a16f29",
             "category_text_color": "#f9f9e2",
             "input_border_radius": 12,
             "filter_border_radius": 20,
@@ -98,6 +98,7 @@
       "block_order": [
         "ai_gen_block_3590d46_d66bRH"
       ],
+      "disabled": true,
       "custom_css": [
         "{margin-top: -36px;}"
       ],
@@ -710,12 +711,49 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "1797800950f40697a1": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_98c4226_aNA4Bc": {
+          "type": "ai_gen_block_98c4226",
+          "settings": {
+            "recipe_blog": "recipes",
+            "categories": "Agave, Gin, Liqueur, Rum, Vodka, Whiskey",
+            "search_placeholder": "Search recipes by name or tag",
+            "image_ratio": "original",
+            "image_fit": "contain",
+            "image_position": "center center",
+            "image_corner_radius": 18,
+            "outer_padding": 20,
+            "row_gap": 32,
+            "column_gap": 20,
+            "background_color": "#F9F9E2",
+            "text_color": "#0D0D0D",
+            "title_color": "#14404B",
+            "accent_color": "#14404B",
+            "active_text_color": "#F9F9E2",
+            "input_background": "#F9F9E2",
+            "badge_background": "#14404B",
+            "badge_text_color": "#F9F9E2",
+            "badge_border_color": "#14404B",
+            "focus_color": "#A16F29",
+            "desktop_width_percent": 90
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_98c4226_aNA4Bc"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "rich_text_Xc36gn",
-    "1774482678ab07d5b6",
+    "1797800950f40697a1",
     "17623098775e4515e3",
-    "main"
+    "main",
+    "1774482678ab07d5b6"
   ]
 }
