@@ -12,38 +12,17 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
-        "slide_iRJrtD": {
+        "slide_CPxVMe": {
           "type": "slide",
-          "name": "TEMP",
-          "disabled": true,
+          "name": "CLOSED",
           "settings": {
-            "image": "shopify://shop_images/IMG_5347.jpg",
+            "image": "shopify://shop_images/IMG_5143_1b5dd5e0-9da8-4301-a2f0-f8b5561ff486.jpg",
             "image_overlay_opacity": 0,
-            "heading": "Costco Camarillo Pop-Up | Nov 6-8",
+            "heading": "Closed Jan 2 & 3",
             "heading_size": "h1",
-            "subheading": "Check out our pop-up booth at Camarillo's new <strong>Costco</strong>! <strong>Friday, November 6th through Sunday, November 8th, 11 am to 5 pm</strong>. Pick up a bottle at a special Costco price and a curated recipe card. Be sure to spin our wheel for a chance to <strong>win prizes</strong>.&nbsp;",
-            "button_label": "",
-            "link": "",
-            "button_style_secondary": false,
-            "show_text_box": true,
-            "box_align": "bottom-left",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "accent-2"
-          }
-        },
-        "slide_paFtNG": {
-          "type": "slide",
-          "name": "TEMP",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/IMG_3762.jpg",
-            "image_overlay_opacity": 0,
-            "heading": "Winter Mixology Workshop",
-            "heading_size": "h1",
-            "subheading": "Join us for our Winter Mixology Workshop on Thursday, December 3rd, from 6:30-8:30pm, with Alex from <a href=\"https://www.fireflybartending.com/\" target=\"_blank\">Firefly Bartending</a>! Craft cocktails, recipe cards, and bites included.",
-            "button_label": "Tickets",
-            "link": "shopify://products/mixology-workshop",
+            "subheading": "Due to severe weather conditions, we will be closed on Saturday and Sunday, January 2nd & 3rd, and reopen on Saturday, January 9th. Stay safe!",
+            "button_label": "Book a tasting",
+            "link": "shopify://products/tasting",
             "button_style_secondary": false,
             "show_text_box": true,
             "box_align": "bottom-left",
@@ -55,6 +34,7 @@
         "slide_h4hQr6": {
           "type": "slide",
           "name": "COTM",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/IMG_6302.jpg",
             "image_overlay_opacity": 0,
@@ -166,6 +146,46 @@
             "color_scheme": "accent-2"
           }
         },
+        "slide_paFtNG": {
+          "type": "slide",
+          "name": "TEMP",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/IMG_3762.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "Winter Mixology Workshop",
+            "heading_size": "h1",
+            "subheading": "Join us for our Winter Mixology Workshop on Thursday, December 3rd, from 6:30-8:30pm, with Alex from <a href=\"https://www.fireflybartending.com/\" target=\"_blank\">Firefly Bartending</a>! Craft cocktails, recipe cards, and bites included.",
+            "button_label": "Tickets",
+            "link": "shopify://products/mixology-workshop",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "bottom-left",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "accent-2"
+          }
+        },
+        "slide_iRJrtD": {
+          "type": "slide",
+          "name": "TEMP",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/IMG_5347.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "Costco Camarillo Pop-Up | Nov 6-8",
+            "heading_size": "h1",
+            "subheading": "Check out our pop-up booth at Camarillo's new <strong>Costco</strong>! <strong>Friday, November 6th through Sunday, November 8th, 11 am to 5 pm</strong>. Pick up a bottle at a special Costco price and a curated recipe card. Be sure to spin our wheel for a chance to <strong>win prizes</strong>.&nbsp;",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "bottom-left",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "accent-2"
+          }
+        },
         "slide_zN8EHF": {
           "type": "slide",
           "name": "TEMP",
@@ -188,14 +208,15 @@
         }
       },
       "block_order": [
-        "slide_iRJrtD",
-        "slide_paFtNG",
+        "slide_CPxVMe",
         "slide_h4hQr6",
         "slide-0",
         "slide_cjdkdq",
         "slide_HJri7T",
         "slide_9DGtDz",
         "slide_PKNtV4",
+        "slide_paFtNG",
+        "slide_iRJrtD",
         "slide_zN8EHF"
       ],
       "custom_css": [],
