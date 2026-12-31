@@ -31,6 +31,25 @@
             "color_scheme": "accent-2"
           }
         },
+        "slide_paFtNG": {
+          "type": "slide",
+          "name": "TEMP",
+          "settings": {
+            "image": "shopify://shop_images/IMG_3762.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "Whiskey Mixology Workshop",
+            "heading_size": "h1",
+            "subheading": "Join us for our Whiskey Mixology Workshop on Thursday, January 28th, from 6:30-8:30pm! Craft cocktails, recipe cards, and bites included.",
+            "button_label": "Tickets",
+            "link": "shopify://products/mixology-workshop",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "bottom-left",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "accent-2"
+          }
+        },
         "slide_h4hQr6": {
           "type": "slide",
           "name": "COTM",
@@ -146,26 +165,6 @@
             "color_scheme": "accent-2"
           }
         },
-        "slide_paFtNG": {
-          "type": "slide",
-          "name": "TEMP",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/IMG_3762.jpg",
-            "image_overlay_opacity": 0,
-            "heading": "Winter Mixology Workshop",
-            "heading_size": "h1",
-            "subheading": "Join us for our Winter Mixology Workshop on Thursday, December 3rd, from 6:30-8:30pm, with Alex from <a href=\"https://www.fireflybartending.com/\" target=\"_blank\">Firefly Bartending</a>! Craft cocktails, recipe cards, and bites included.",
-            "button_label": "Tickets",
-            "link": "shopify://products/mixology-workshop",
-            "button_style_secondary": false,
-            "show_text_box": true,
-            "box_align": "bottom-left",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "accent-2"
-          }
-        },
         "slide_iRJrtD": {
           "type": "slide",
           "name": "TEMP",
@@ -209,13 +208,13 @@
       },
       "block_order": [
         "slide_CPxVMe",
+        "slide_paFtNG",
         "slide_h4hQr6",
         "slide-0",
         "slide_cjdkdq",
         "slide_HJri7T",
         "slide_9DGtDz",
         "slide_PKNtV4",
-        "slide_paFtNG",
         "slide_iRJrtD",
         "slide_zN8EHF"
       ],
